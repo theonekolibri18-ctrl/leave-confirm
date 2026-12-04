@@ -1,0 +1,146 @@
+{
+  "version": "1.0.0",
+  "admin": true,
+  "windows": true,
+  "ok": true,
+  "checks": [
+    {
+      "name": "monitor",
+      "ok": true,
+      "info": {
+        "cpu_name": "AMD EPYC 9V45 96-Core Processor",
+        "gpu": null,
+        "cpu": 4.8,
+        "ram_pct": 17.4,
+        "top_ram": [
+          "svchost.exe",
+          "explorer.exe",
+          "MsMpEng.exe"
+        ]
+      }
+    },
+    {
+      "name": "tweak_status",
+      "ok": true,
+      "info": {
+        "power": true,
+        "gamemode": false,
+        "gamedvr": false,
+        "mouse": false,
+        "hags": false,
+        "bgapps": false,
+        "suggestions": false,
+        "transparency": false
+      }
+    },
+    {
+      "name": "startup_list",
+      "ok": true,
+      "info": [
+        [
+          "AzureArcSetup",
+          "Alle Benutzer",
+          true
+        ],
+        [
+          "SecurityHealth",
+          "Alle Benutzer",
+          true
+        ],
+        [
+          "Service Fabric Local Cluster Manager.lnk",
+          "Autostart-Ordner (alle)",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "bloat_scan",
+      "ok": true,
+      "info": [
+        [
+          "Microsoft.WindowsFeedbackHub",
+          "Feedback-Hub"
+        ]
+      ]
+    },
+    {
+      "name": "cleaner_scan",
+      "ok": true,
+      "info": {
+        "temp": {
+          "bytes": 257250191,
+          "roots": [
+            "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp"
+          ]
+        },
+        "wintemp": {
+          "bytes": 2110,
+          "roots": [
+            "C:\\Windows\\Temp"
+          ]
+        },
+        "browser": {
+          "bytes": 144,
+          "roots": [
+            "C:\\Users\\runneradmin\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Cache",
+            "C:\\Users\\runneradmin\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Code Cache"
+          ]
+        },
+        "discord": {
+          "bytes": 0,
+          "roots": []
+        },
+        "dumps": {
+          "bytes": 0,
+          "roots": [
+            "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive",
+            "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue"
+          ]
+        },
+        "shader": {
+          "bytes": 81920,
+          "roots": [
+            "C:\\Users\\runneradmin\\AppData\\Local\\D3DSCache"
+          ]
+        },
+        "recycle": {
+          "bytes": 0,
+          "roots": []
+        },
+        "installers": {
+          "bytes": 0,
+          "roots": []
+        }
+      }
+    },
+    {
+      "name": "drives",
+      "ok": true,
+      "info": [
+        [
+          "C:\\",
+          160939618304,
+          132855398400,
+          28084219904
+        ],
+        [
+          "D:\\",
+          236205371392,
+          200704000,
+          236004667392
+        ]
+      ]
+    },
+    {
+      "name": "screenshots",
+      "ok": true,
+      "info": [
+        "shots\\1-monitor.png",
+        "shots\\2-optimizer.png",
+        "shots\\3-cleaner.png",
+        "shots\\4-autostart.png"
+      ]
+    }
+  ]
+}
