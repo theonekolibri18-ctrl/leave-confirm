@@ -1,0 +1,73 @@
+name: build-kolibri-tools
+
+on:
+  push:
+    branches: [kolibri-tools]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Pakete installieren
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Selbsttest aus dem Quellcode (inkl. Anwenden + Rückgängig auf echtem Windows)
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          python run_kolibri.py --selftest --write
+          if ($LASTEXITCODE -ne 0) { throw "Selbsttest fehlgeschlagen" }
+
+      - name: Bauen
+        run: python -m PyInstaller build/kolibri_tools.spec --noconfirm
+
+      - name: Selbsttest der gebauten App + Screenshots
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $p = Start-Process -FilePath (Resolve-Path dist/KolibriTools/KolibriTools.exe) -ArgumentList "--selftest","--shots","shots" -Wait -PassThru -NoNewWindow
+          if (Test-Path kolibri-selftest.txt) { Get-Content kolibri-selftest.txt }
+          if ($p.ExitCode -ne 0) { throw "Selbsttest fehlgeschlagen (Exit $($p.ExitCode))" }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            shots
+            kolibri-selftest.txt
+
+      - name: ZIP packen
+        shell: pwsh
+        run: |
+          Copy-Item README.md dist/KolibriTools/ANLEITUNG.md
+          Compress-Archive -Path dist/KolibriTools -DestinationPath KolibriTools-windows.zip -Force
+          Get-Item KolibriTools-windows.zip | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KolibriTools-windows
+          path: KolibriTools-windows.zip
+
+      - name: Release anlegen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: kolibri-tools-v${{ github.run_number }}
+          name: Kolibri Tools Build ${{ github.run_number }}
+          body: |
+            Kolibri Tools für Windows: Monitor, Optimierer, Cleaner.
+            ZIP entpacken und `KolibriTools\KolibriTools.exe` starten. Anleitung: ANLEITUNG.md im Ordner.
+          files: KolibriTools-windows.zip
