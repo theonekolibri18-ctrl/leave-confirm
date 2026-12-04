@@ -311,6 +311,8 @@ def main() -> None:
     if "--selftest" in args:
         shots = args[args.index("--shots") + 1] if "--shots" in args else None
         code = selftest("--write" in args, shots)
+        sys.stdout.flush()
+        sys.stderr.flush()
         os._exit(code)
     app = make_app()
     win = build_window()

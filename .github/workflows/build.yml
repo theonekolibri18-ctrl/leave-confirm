@@ -42,6 +42,20 @@ jobs:
           if (Test-Path kolibri-selftest.txt) { Get-Content kolibri-selftest.txt }
           if ($p.ExitCode -ne 0) { throw "Selbsttest fehlgeschlagen (Exit $($p.ExitCode))" }
 
+      - name: Screenshots in Branch ablegen
+        if: always()
+        shell: pwsh
+        run: |
+          if (-not (Test-Path shots)) { exit 0 }
+          Copy-Item kolibri-selftest.txt shots/ -ErrorAction SilentlyContinue
+          Set-Location shots
+          git init -q -b kolibri-tools-shots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Screenshots Build ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" kolibri-tools-shots
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
